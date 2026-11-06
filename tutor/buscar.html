@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buscar servicios · PetCare</title>
+  <meta name="description" content="Busca servicios para tu mascota y filtra por tipo y ubicación.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="tutor-buscar">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Buscar servicios</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <form id="search-form" class="search-layout" role="search">
+      <div class="search-layout__filters stack stack--lg">
+        <div class="input-wrap"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="q">Buscar</label><input class="input" id="q" name="q" type="search" placeholder="Busca por nombre o servicio"></div>
+        <fieldset class="stack">
+          <legend class="t-label" style="margin-bottom:8px">Tipo de servicio</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="tipo" value="todos">Todos</label><label class="chip"><input type="radio" name="tipo" value="veterinaria"><svg class="ic ic--18" aria-hidden="true"><use href="#i-vet"/></svg>Veterinaria</label><label class="chip"><input type="radio" name="tipo" value="peluqueria" checked><svg class="ic ic--18" aria-hidden="true"><use href="#i-groom"/></svg>Peluquería</label><label class="chip"><input type="radio" name="tipo" value="paseo"><svg class="ic ic--18" aria-hidden="true"><use href="#i-walk"/></svg>Paseo</label><label class="chip"><input type="radio" name="tipo" value="guarderia"><svg class="ic ic--18" aria-hidden="true"><use href="#i-stay"/></svg>Guardería</label></div>
+        </fieldset>
+    <div class="field">
+      <label class="field__label" for="ubicacion">Ubicación</label>
+      <select class="input" id="ubicacion" name="ubicacion"><option value="todas">Toda Bogotá</option><option value="suba" selected>Suba</option><option value="usaquen">Usaquén</option><option value="chapinero">Chapinero</option></select>
+    </div>
+      </div>
+      <div class="stack stack--lg">
+        <p class="t-caption" id="results-status" role="status" aria-live="polite">Buscando servicios…</p>
+        <div id="results-loading" class="list list--cards"><div class="card" aria-hidden="true"><div class="card__row"><span class="skeleton" style="width:48px;height:48px;border-radius:50%"></span><div class="grow stack" style="gap:8px"><span class="skeleton" style="height:16px;width:70%"></span><span class="skeleton" style="height:12px;width:40%"></span></div><span class="skeleton" style="height:22px;width:64px"></span></div><span class="skeleton" style="height:12px;width:90%"></span></div><div class="card" aria-hidden="true"><div class="card__row"><span class="skeleton" style="width:48px;height:48px;border-radius:50%"></span><div class="grow stack" style="gap:8px"><span class="skeleton" style="height:16px;width:70%"></span><span class="skeleton" style="height:12px;width:40%"></span></div><span class="skeleton" style="height:22px;width:64px"></span></div><span class="skeleton" style="height:12px;width:90%"></span></div><div class="card" aria-hidden="true"><div class="card__row"><span class="skeleton" style="width:48px;height:48px;border-radius:50%"></span><div class="grow stack" style="gap:8px"><span class="skeleton" style="height:16px;width:70%"></span><span class="skeleton" style="height:12px;width:40%"></span></div><span class="skeleton" style="height:22px;width:64px"></span></div><span class="skeleton" style="height:12px;width:90%"></span></div></div>
+        <ul id="results" class="list list--cards" hidden>
+        <li data-tipo="peluqueria" data-ubicacion="suba">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar " aria-hidden="true">CR</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Carlos Rojas</h2>
+                <span class="tag tag--service">Peluquería</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$45.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Baño y corte</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Suba</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>6 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: sáb 7 nov, 9:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="peluqueria" data-ubicacion="suba">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--plum" aria-hidden="true">HS</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Huellitas Spa Canino</h2>
+                <span class="tag tag--service">Peluquería</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$55.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Baño, corte y uñas</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Suba · Niza</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>4 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: dom 8 nov, 10:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="peluqueria" data-ubicacion="suba">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--blue" aria-hidden="true">EL</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Estética Mascotas Lu</h2>
+                <span class="tag tag--service">Peluquería</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$60.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Baño medicado</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Suba · Lisboa</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>3 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: lun 9 nov, 2:00 p. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="veterinaria" data-ubicacion="usaquen">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--blue" aria-hidden="true">AT</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Dra. Ana Torres</h2>
+                <span class="tag tag--service">Veterinaria</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$70.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Consulta general</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Usaquén</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>9 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: jue 5 nov, 4:00 p. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="veterinaria" data-ubicacion="suba">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar " aria-hidden="true">VN</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Clínica Veterinaria Norte</h2>
+                <span class="tag tag--service">Veterinaria</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$50.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Vacunación</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Suba · Prado</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>12 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: vie 6 nov, 8:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="paseo" data-ubicacion="chapinero">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--plum" aria-hidden="true">PA</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Paseos Andrés</h2>
+                <span class="tag tag--service">Paseo</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$20.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Paseo de 1 hora</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Chapinero</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>3 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: jue 5 nov, 7:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-tipo="guarderia" data-ubicacion="usaquen">
+          <a class="card card--link" href="detalle.html">
+            <div class="card__row">
+              <span class="avatar " aria-hidden="true">CP</span>
+              <div class="grow">
+                <h2 class="t-h3 truncate">Casa Peluda</h2>
+                <span class="tag tag--service">Guardería y hospedaje</span>
+              </div>
+              <div style="text-align:right"><p class="t-price">$60.000</p><p class="t-caption">por servicio</p></div>
+            </div>
+            <p>Guardería por día</p>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Usaquén</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>5 años de experiencia</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Próximo: vie 6 nov, 7:00 a. m.</span></div>
+          </a>
+        </li>
+        </ul>
+        <div id="results-empty" class="empty-state" hidden>
+          <span class="empty-state__icon"><svg class="ic ic--40" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <h2 class="t-h2" id="empty-title">No encontramos servicios</h2>
+          <p>Prueba con otra ubicación o quita algunos filtros.</p>
+          <button class="btn btn--primary" type="button" data-clear-filters>Limpiar filtros</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

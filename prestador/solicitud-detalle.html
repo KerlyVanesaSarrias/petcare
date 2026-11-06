@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitud de Laura Gómez · PetCare</title>
+  <meta name="description" content="Detalle de la solicitud con los datos de la mascota para aceptarla o rechazarla.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="no-mobile-nav has-actionbar" data-page="prestador-solicitud-detalle">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <a class="icon-btn" href="solicitudes.html" aria-label="Volver"><svg class="ic ic--24" aria-hidden="true"><use href="#i-chev-l"/></svg></a><h1 class="topbar__title">Solicitud</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <div class="layout-2">
+    <div class="stack stack--lg" id="req-detail">
+    <div class="row" data-decision-key="laura"><span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span><span class="t-caption">Recibida hoy, 10:24 a. m.</span></div>
+    <p class="note note--info" data-decision-note hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span></span></p>
+    <section class="card" aria-labelledby="h-s">
+      <div class="price-row"><h2 class="t-h3" id="h-s">Baño y corte</h2><p class="t-price">$45.000</p></div>
+      <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Sábado 7 de noviembre</span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00 a. m.</span></div>
+      <p class="t-caption">Nota: “Lo recogen mis papás a las 11:00.”</p>
+    </section>
+    <section class="card card--pet" aria-labelledby="h-pet">
+      <div class="card__row"><span class="avatar avatar--pet" aria-hidden="true"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><div class="grow"><h2 class="t-h3" id="h-pet">Toby</h2><p class="t-caption">Mascota de Laura Gómez</p></div></div>
+      <dl class="kv"><dt>Especie</dt><dd>Perro</dd><dt>Raza</dt><dd>Criollo</dd><dt>Edad</dt><dd>4 años</dd><dt>Tamaño</dt><dd>Mediano</dd></dl>
+      <p class="note note--warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Observaciones:</b> se pone nervioso con el secador. Alérgico al champú de avena.</span></p>
+    </section>
+    <section class="card" style="flex-direction:row;align-items:center" aria-label="Tutor">
+      <span class="avatar avatar--sm" aria-hidden="true">LG</span>
+      <div class="grow"><p class="t-strong">Laura Gómez</p><p class="t-caption">Verás su teléfono cuando aceptes.</p></div>
+    </section>
+    </div>
+    <aside class="layout-2__aside">
+      <div class="action-bar">
+        <p class="t-strong desk-only" id="ask-pet">¿Puedes atender a Toby?</p>
+        <button class="btn btn--danger-outline btn--auto" type="button" data-dialog="dlg-reject">Rechazar</button>
+        <button class="btn btn--primary" type="button" id="btn-accept">Aceptar</button>
+      </div>
+    </aside>
+    </div>
+  </main>
+  <dialog class="dialog" id="dlg-reject" aria-labelledby="dlg-reject-t">
+    <div class="dialog__body">
+      <span class="dialog__grab" aria-hidden="true"></span>
+      <span class="dialog__icon"><svg class="ic ic--28" aria-hidden="true"><use href="#i-ban"/></svg></span>
+      <h2 class="t-h2" id="dlg-reject-t">¿Rechazar la solicitud de <span data-bind="tutor-first">Laura</span>?</h2>
+      <p><span data-bind="tutor-first">Laura</span> la verá como Rechazada y podrá buscar otro horario. No se puede deshacer.</p>
+      <fieldset class="stack">
+        <legend class="t-label" style="margin-bottom:8px">Motivo (opcional)</legend>
+        <div class="chips chips--wrap">
+          <label class="chip"><input type="radio" name="motivo" value="cupo">No tengo cupo</label>
+          <label class="chip"><input type="radio" name="motivo" value="tamano">No atiendo ese tamaño</label>
+          <label class="chip"><input type="radio" name="motivo" value="otro">Otro</label>
+        </div>
+      </fieldset>
+      <button class="btn btn--danger btn--block" type="button" data-confirm="reject">Sí, rechazar</button>
+      <button class="btn btn--secondary btn--block" type="button" data-dialog-close>Cancelar</button>
+    </div>
+  </dialog>
+</body>
+</html>

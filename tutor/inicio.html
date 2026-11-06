@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inicio · PetCare</title>
+  <meta name="description" content="Panel principal del tutor: buscar servicios, ver la última solicitud y las mascotas.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="tutor-inicio">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <main id="main" class="page page--wide">
+    <div class="card__row">
+      <div class="grow">
+        <h1 class="t-h1" data-bind="hello">Hola, Laura</h1>
+        <p class="t-secondary" data-bind="greet-sub">¿Qué necesita Toby hoy?</p>
+      </div>
+      <a class="avatar" href="perfil.html" aria-label="Mi perfil" data-bind="initials">LG</a>
+    </div>
+    <form action="buscar.html" method="get" role="search" class="row">
+      <label class="sr-only" for="q">Buscar servicios</label>
+      <div class="input-wrap grow"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="q" name="q" type="search" placeholder="Busca peluquería, paseo, veterinaria…"></div>
+      <button class="btn btn--primary desk-only" type="submit">Buscar</button>
+    </form>
+    <section class="stack" aria-labelledby="h-servicios">
+      <h2 class="t-overline" id="h-servicios">Servicios</h2>
+      <div class="grid-2 grid-tiles">
+        <a class="tile" href="buscar.html?tipo=veterinaria"><span class="tile__icon"><svg class="ic ic--24" aria-hidden="true"><use href="#i-vet"/></svg></span>Veterinaria</a>
+        <a class="tile" href="buscar.html?tipo=peluqueria"><span class="tile__icon"><svg class="ic ic--24" aria-hidden="true"><use href="#i-groom"/></svg></span>Peluquería</a>
+        <a class="tile" href="buscar.html?tipo=paseo"><span class="tile__icon"><svg class="ic ic--24" aria-hidden="true"><use href="#i-walk"/></svg></span>Paseo</a>
+        <a class="tile" href="buscar.html?tipo=guarderia"><span class="tile__icon"><svg class="ic ic--24" aria-hidden="true"><use href="#i-stay"/></svg></span>Guardería y hospedaje</a>
+      </div>
+    </section>
+    <div class="dash">
+    <section class="stack" aria-labelledby="h-ultima">
+      <div class="section-head"><h2 class="t-overline" id="h-ultima">Tu última solicitud</h2><a class="link" href="solicitudes.html">Ver todas</a></div>
+      <div id="last-request">
+        <article class="card" data-status="pending" data-status-key="laura">
+            <div class="card__row card__row--top">
+              <div class="grow"><h2 class="t-h3">Baño y corte</h2><p class="t-caption">Carlos Rojas · Peluquería</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>Toby</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Sáb 7 nov · 9:00 a. m.</span></div>
+            <p class="t-caption">Enviada hoy, 10:24 a. m.</p>
+        </article>
+      </div>
+    </section>
+    <section class="stack" aria-labelledby="h-mascotas">
+      <div class="section-head"><h2 class="t-overline" id="h-mascotas">Tus mascotas</h2><a class="link" href="mascotas.html">Gestionar</a></div>
+      <div class="chips chips--wrap" id="pet-chips">
+        <a class="chip" href="mascotas.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-paw"/></svg>Toby</a>
+        <a class="chip" href="mascotas.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-paw"/></svg>Mila</a>
+        <a class="chip" href="mascota-form.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-plus"/></svg>Agregar</a>
+      </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

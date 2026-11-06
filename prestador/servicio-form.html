@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Publicar servicio · PetCare</title>
+  <meta name="description" content="Formulario para publicar o editar un servicio con su tipo, descripción y precio.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="no-mobile-nav has-actionbar" data-page="prestador-servicio-form">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <a class="icon-btn" href="servicios.html" aria-label="Volver"><svg class="ic ic--24" aria-hidden="true"><use href="#i-chev-l"/></svg></a><h1 class="topbar__title">Publicar servicio</h1>
+  </header>
+  <main id="main" class="page">
+    <form id="service-form" class="stack stack--lg form-card" data-validate="service" data-next="servicios.html" data-toast="Servicio publicado. Ya aparece en la búsqueda" data-loading="Publicando…">
+    <div class="field">
+      <label class="field__label" for="tipo">Tipo de servicio <span class="field__req" aria-hidden="true">*</span></label>
+      <select class="input" id="tipo" name="tipo" required data-error="Elige el tipo de servicio."><option value="" selected>Elige un tipo</option><option value="veterinaria">Veterinaria</option><option value="peluqueria">Peluquería</option><option value="paseo">Paseo</option><option value="guarderia">Guardería y hospedaje</option></select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="nombre">Nombre del servicio <span class="field__req" aria-hidden="true">*</span></label>
+      <input class="input" id="nombre" name="nombre" type="text" placeholder="Ej.: Baño y corte" required data-error="Escribe cómo se llama el servicio.">
+    </div>
+    <div class="field">
+      <label class="field__label" for="descripcion">Descripción <span class="field__req" aria-hidden="true">*</span></label>
+      <textarea class="input" id="descripcion" name="descripcion" rows="4" aria-describedby="descripcion-help" required data-error="Describe qué incluye el servicio."></textarea>
+      <p class="field__help" id="descripcion-help">Cuenta qué incluye y cuánto dura.</p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="precio">Precio en pesos <span class="field__req" aria-hidden="true">*</span></label>
+      <div class="input-wrap"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg><input class="input" id="precio" name="precio" type="number" placeholder="45000" required aria-describedby="precio-help" min="1000" inputmode="numeric" data-error="Escribe el precio en pesos, sin puntos. Ej.: 45000."></div>
+      <p class="field__help" id="precio-help">Los tutores verán este precio en los resultados. El pago se acuerda contigo.</p>
+    </div>
+      <p class="note note--info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Después de publicarlo define sus horarios en Agenda.</span></p>
+      <div class="action-bar">
+        <button class="btn btn--primary" type="submit">Publicar servicio</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

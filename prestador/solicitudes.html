@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitudes recibidas · PetCare</title>
+  <meta name="description" content="Solicitudes recibidas por el prestador agrupadas por estado.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="prestador-solicitudes">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Solicitudes recibidas</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <div class="chips" data-filter-list="p-list" role="group" aria-label="Filtrar por estado"><button type="button" class="chip" data-filter="pending" aria-pressed="true">Pendientes <span class="chip__count"></span></button><button type="button" class="chip" data-filter="accepted" aria-pressed="false">Aceptadas <span class="chip__count"></span></button><button type="button" class="chip" data-filter="rejected" aria-pressed="false">Rechazadas <span class="chip__count"></span></button><button type="button" class="chip" data-filter="all" aria-pressed="false">Todas <span class="chip__count"></span></button></div>
+    <ul class="list list--cards" id="p-list">
+        <li data-status="pending" data-status-key="laura">
+          <a class="card card--link" href="solicitud-detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Laura Gómez</h2><p class="t-caption">Toby · Perro mediano</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño y corte</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Sáb 7 nov · 9:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-status="pending">
+          <div class="card">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Juliana Pérez</h2><p class="t-caption">Rocky · Perro grande</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño medicado</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Lun 9 nov · 2:00 p. m.</span></div>
+          </div>
+        </li>
+        <li data-status="pending">
+          <div class="card">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Mateo Ruiz</h2><p class="t-caption">Luna · Perra pequeña</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño y corte</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Mié 11 nov · 9:00 a. m.</span></div>
+          </div>
+        </li>
+        <li data-status="accepted">
+          <div class="card">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Sofía Medina</h2><p class="t-caption">Max · Perro mediano</p></div>
+              <span class="badge badge--accepted"><svg class="ic" aria-hidden="true"><use href="#i-okc"/></svg>Aceptada</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Corte de uñas</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Vie 30 oct · 3:00 p. m.</span></div>
+          </div>
+        </li>
+        <li data-status="rejected">
+          <div class="card">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Andrés Castro</h2><p class="t-caption">Kira · Perra grande</p></div>
+              <span class="badge badge--rejected"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>Rechazada</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño y corte</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Mié 28 oct · 9:00 a. m.</span></div>
+          </div>
+        </li>
+        <li class="empty-state" data-empty hidden><span class="empty-state__icon"><svg class="ic ic--40" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h2 class="t-h2" data-empty-title>No tienes solicitudes</h2><p>Cuando un tutor te envíe una solicitud aparecerá aquí.</p></li>
+    </ul>
+  </main>
+</body>
+</html>

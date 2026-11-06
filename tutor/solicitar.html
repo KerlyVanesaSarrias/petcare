@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitar servicio · PetCare</title>
+  <meta name="description" content="Envía una solicitud en tres pasos: mascota, fecha y hora, y revisión.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="no-mobile-nav has-actionbar" data-page="tutor-solicitar">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <a class="icon-btn" href="detalle.html" aria-label="Volver"><svg class="ic ic--24" aria-hidden="true"><use href="#i-chev-l"/></svg></a><h1 class="topbar__title">Solicitar servicio</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <div class="layout-2">
+    <form id="request-form" class="stack stack--lg">
+      <div class="stepper" aria-live="polite">
+        <p class="stepper__text"><span id="stepper-text">Paso 1 de 3 · Mascota</span><span id="stepper-left">2 más</span></p>
+        <div class="stepper__bars" id="stepper-bars" aria-hidden="true"><i class="is-current"></i><i></i><i></i></div>
+      </div>
+      <div class="card" style="flex-direction:row;align-items:center;padding:12px 14px" id="sol-service">
+        <span class="avatar avatar--sm" aria-hidden="true">CR</span>
+        <div class="grow"><p class="t-strong">Baño y corte</p><p class="t-caption">Carlos Rojas · $45.000</p></div>
+      </div>
+
+      <fieldset data-step class="stack stack--lg">
+        <legend class="t-h2" style="margin-bottom:16px">¿Para cuál mascota es?</legend>
+        <div class="options" id="pet-options" data-required-group data-error="Elige la mascota que recibirá el servicio.">
+          <label class="radio-card"><input type="radio" name="mascota" value="toby" data-label="Toby · perro mediano" checked><span class="grow"><span class="radio-card__title">Toby</span><span class="t-caption">Perro · Criollo · Mediano · 4 años</span></span><span class="avatar avatar--sm avatar--pet"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span></label>
+          <label class="radio-card"><input type="radio" name="mascota" value="mila" data-label="Mila · gata" disabled><span class="grow"><span class="radio-card__title">Mila</span><span class="t-caption">Este servicio es solo para perros</span></span><span class="avatar avatar--sm avatar--pet"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span></label>
+        </div>
+        <a class="link" href="mascota-form.html" id="add-pet-link">+ Registrar otra mascota</a>
+        <p class="note note--pet"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span id="sol-pet-note">Carlos verá los datos y observaciones de tu mascota para preparar la atención.</span></p>
+      </fieldset>
+
+      <fieldset data-step class="stack stack--lg" hidden>
+        <legend class="t-h2" style="margin-bottom:16px">¿Cuándo?</legend>
+        <fieldset class="stack">
+          <legend class="t-label" style="margin-bottom:8px" id="days-month">Noviembre 2026</legend>
+          <div class="days" id="days" data-required-group data-error="Elige un día disponible."><label class="day"><input type="radio" name="dia" value="mie-4" disabled>Mié<b>4</b><span class="sr-only"> (no disponible)</span></label><label class="day"><input type="radio" name="dia" value="jue-5" disabled>Jue<b>5</b><span class="sr-only"> (no disponible)</span></label><label class="day"><input type="radio" name="dia" value="vie-6">Vie<b>6</b></label><label class="day"><input type="radio" name="dia" value="sab-7" checked>Sáb<b>7</b></label><label class="day"><input type="radio" name="dia" value="dom-8" disabled>Dom<b>8</b><span class="sr-only"> (no disponible)</span></label><label class="day"><input type="radio" name="dia" value="lun-9">Lun<b>9</b></label></div>
+        </fieldset>
+        <fieldset class="stack">
+          <legend class="t-label" id="slots-title" style="margin-bottom:8px">Horarios disponibles</legend>
+          <div class="slots" id="slots" data-required-group data-error="Elige un horario disponible."></div>
+          <p class="field__help" id="sol-slots-help">Solo ves los horarios que Carlos habilitó. Los tachados ya están reservados.</p>
+        </fieldset>
+    <div class="field">
+      <label class="field__label" for="nota">Nota para Carlos (opcional)</label>
+      <textarea class="input" id="nota" name="nota" rows="4"></textarea>
+    </div>
+      </fieldset>
+
+      <section data-step class="stack stack--lg" hidden>
+        <h2 class="t-h2">Revisa tu solicitud</h2>
+        <div class="card">
+          <dl class="kv">
+            <dt>Servicio</dt><dd data-sum="servicio"></dd>
+            <dt>Prestador</dt><dd data-sum="prestador"></dd>
+            <dt>Mascota</dt><dd data-sum="mascota"></dd>
+            <dt>Fecha</dt><dd data-sum="fecha"></dd>
+            <dt>Hora</dt><dd data-sum="hora"></dd>
+            <dt>Nota</dt><dd data-sum="nota" style="font-weight:400"></dd>
+          </dl>
+          <hr class="divider">
+          <div class="price-row"><span class="t-strong">Precio</span><span class="t-price" data-sum="precio"></span></div>
+        </div>
+        <p class="note note--info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>El pago se acuerda directamente con Carlos. Tu solicitud quedará Pendiente hasta que responda.</span></p>
+      </section>
+
+    </form>
+    <aside class="layout-2__aside">
+      <div class="action-bar">
+        <div class="action-bar__price desk-only"><span class="t-strong" id="sol-name">Baño y corte</span><span class="t-caption" id="sol-provider">Carlos Rojas</span><span class="t-price" style="margin-top:6px" id="sol-price">$45.000</span></div>
+        <button class="btn btn--secondary btn--auto" type="button" id="step-back" form="request-form">Cancelar</button>
+        <button class="btn btn--primary" type="submit" id="step-next" form="request-form">Continuar</button>
+      </div>
+    </aside>
+    </div>
+  </main>
+</body>
+</html>

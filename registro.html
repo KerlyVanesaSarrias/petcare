@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crear cuenta · PetCare</title>
+  <meta name="description" content="Crea tu cuenta de PetCare como tutor de mascota o como prestador de servicios.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="registro">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="auth">
+  <aside class="auth__aside">
+    <span class="brand"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></span>
+    <div class="stack stack--lg">
+      <h2>Los servicios de tu mascota, en un solo lugar</h2>
+      <p>Busca, compara y agenda veterinaria, peluquería, paseo o guardería sin escribirle a diez personas por WhatsApp.</p>
+    </div>
+    <ul class="auth__points">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Precios y horarios a la vista</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Perfil y experiencia de cada prestador</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>El estado de tu solicitud, siempre visible</li>
+    </ul>
+  </aside>
+  <main id="main" class="auth__main">
+    <a class="link" href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>Volver a iniciar sesión</a>
+    <div class="stack">
+      <h1 class="t-h1">Crear cuenta</h1>
+      <p class="t-secondary">Te toma menos de un minuto.</p>
+    </div>
+    <form class="stack stack--lg" data-validate="registro" action="tutor/inicio.html">
+      <fieldset class="field">
+        <legend class="field__label">¿Cómo vas a usar PetCare? <span class="field__req" aria-hidden="true">*</span></legend>
+        <div class="options" data-required-group data-error="Elige cómo vas a usar PetCare.">
+          <label class="radio-card"><input type="radio" name="rol" value="tutor" checked><span class="grow"><span class="radio-card__title">Busco servicios para mi mascota</span><span class="t-caption">Cuenta de tutor</span></span><span class="avatar avatar--sm avatar--pet"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span></label>
+          <label class="radio-card"><input type="radio" name="rol" value="prestador"><span class="grow"><span class="radio-card__title">Ofrezco servicios para mascotas</span><span class="t-caption">Cuenta de prestador</span></span><span class="avatar avatar--sm"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span></label>
+        </div>
+      </fieldset>
+    <div class="field">
+      <label class="field__label" for="nombre">Nombre completo <span class="field__req" aria-hidden="true">*</span></label>
+      <input class="input" id="nombre" name="nombre" type="text" required autocomplete="name" data-error="Escribe tu nombre completo.">
+    </div>
+    <div class="field">
+      <label class="field__label" for="email">Correo electrónico <span class="field__req" aria-hidden="true">*</span></label>
+      <div class="input-wrap"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><input class="input" id="email" name="email" type="email" placeholder="nombre@correo.com" required autocomplete="email" data-error="Escribe tu correo electrónico."></div>
+    </div>
+    <div class="field">
+      <label class="field__label" for="password">Contraseña <span class="field__req" aria-hidden="true">*</span></label>
+      <div class="input-wrap"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><input class="input input--trail" id="password" name="password" type="password" required aria-describedby="password-help" autocomplete="new-password" minlength="8" data-error="Crea una contraseña de mínimo 8 caracteres."><button type="button" class="icon-btn input-action" data-toggle-password aria-pressed="false" aria-label="Mostrar contraseña"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+      <p class="field__help" id="password-help">Mínimo 8 caracteres.</p>
+    </div>
+      <div class="field">
+        <label class="check" for="consent"><input type="checkbox" id="consent" name="consent" required data-error="Debes autorizar el tratamiento de tus datos para crear la cuenta."><span>Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012. <a href="#" class="t-label">Ver política</a></span></label>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Crear cuenta</button>
+    </form>
+  </main>
+  </div>
+</body>
+</html>

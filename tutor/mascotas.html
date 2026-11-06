@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis mascotas · PetCare</title>
+  <meta name="description" content="Mascotas registradas por el tutor, con opción de editar o eliminar.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="tutor-mascotas">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Mis mascotas</h1><a class="icon-btn" href="mascota-form.html" aria-label="Agregar mascota"><svg class="ic ic--24" aria-hidden="true"><use href="#i-plus"/></svg></a>
+  </header>
+  <main id="main" class="page page--wide">
+    <ul class="list list--cards list--3" data-pet-list>
+      <li class="card" data-removable>
+          <div class="card__row">
+            <span class="avatar avatar--pet" aria-hidden="true"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>
+            <div class="grow"><h2 class="t-h3">Toby</h2><p class="t-caption">Perro · Criollo · Mediano · 4 años</p></div>
+            <a class="icon-btn" href="mascota-form.html" aria-label="Editar a Toby"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
+            <button type="button" class="icon-btn icon-btn--danger" data-dialog="dlg-delete" data-name="Toby" aria-label="Eliminar a Toby"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+          </div>
+          <p class="note note--pet"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Se pone nervioso con el secador. Alérgico al champú de avena.</span></p>
+      </li>
+      <li class="card" data-removable>
+          <div class="card__row">
+            <span class="avatar avatar--pet" aria-hidden="true"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>
+            <div class="grow"><h2 class="t-h3">Mila</h2><p class="t-caption">Gata · Siamés · 2 años</p></div>
+            <a class="icon-btn" href="mascota-form.html" aria-label="Editar a Mila"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
+            <button type="button" class="icon-btn icon-btn--danger" data-dialog="dlg-delete" data-name="Mila" aria-label="Eliminar a Mila"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+          </div>
+      </li>
+    </ul>
+    <div class="empty-state" data-pet-empty hidden>
+      <span class="empty-state__icon"><svg class="ic ic--40" aria-hidden="true"><use href="#i-paw"/></svg></span>
+      <h2 class="t-h2">Aún no tienes mascotas</h2>
+      <p>Regístrala una vez y sus datos irán con cada solicitud.</p>
+    </div>
+    <p class="note note--info"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Un prestador solo ve los datos de tu mascota cuando le envías una solicitud.</span></p>
+    <a class="btn btn--secondary btn--block" href="mascota-form.html"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Agregar mascota</a>
+  </main>
+  <dialog class="dialog" id="dlg-delete" aria-labelledby="dlg-delete-t">
+    <div class="dialog__body">
+      <span class="dialog__grab" aria-hidden="true"></span>
+      <span class="dialog__icon"><svg class="ic ic--28" aria-hidden="true"><use href="#i-trash"/></svg></span>
+      <h2 class="t-h2" id="dlg-delete-t">¿Eliminar a <span data-dialog-name>Mila</span>?</h2>
+      <p>Se borrarán sus datos de tu perfil. Las solicitudes anteriores seguirán en tu historial. Esta acción no se puede deshacer.</p>
+      <button class="btn btn--danger btn--block" type="button" data-confirm="remove-pet">Sí, eliminar</button>
+      <button class="btn btn--secondary btn--block" type="button" data-dialog-close>Cancelar</button>
+    </div>
+  </dialog>
+</body>
+</html>

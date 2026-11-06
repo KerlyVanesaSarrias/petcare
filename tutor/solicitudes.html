@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis solicitudes · PetCare</title>
+  <meta name="description" content="Listado de solicitudes con su estado, de la más reciente a la más antigua.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="tutor-solicitudes">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Mis solicitudes</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <div class="chips" data-filter-list="req-list" role="group" aria-label="Filtrar por estado"><button type="button" class="chip" data-filter="all" aria-pressed="true">Todas <span class="chip__count"></span></button><button type="button" class="chip" data-filter="pending" aria-pressed="false">Pendientes <span class="chip__count"></span></button><button type="button" class="chip" data-filter="accepted" aria-pressed="false">Aceptadas <span class="chip__count"></span></button><button type="button" class="chip" data-filter="rejected" aria-pressed="false">Rechazadas <span class="chip__count"></span></button></div>
+    <ul class="list list--cards" id="req-list">
+        <li class="card" data-status="pending" data-status-key="laura">
+            <div class="card__row card__row--top">
+              <div class="grow"><h2 class="t-h3">Baño y corte</h2><p class="t-caption">Carlos Rojas · Peluquería</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>Toby</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Sáb 7 nov · 9:00 a. m.</span></div>
+            <p class="t-caption">Enviada hoy, 10:24 a. m.</p>
+        </li>
+        <li class="card" data-status="accepted">
+            <div class="card__row card__row--top">
+              <div class="grow"><h2 class="t-h3">Consulta general</h2><p class="t-caption">Dra. Ana Torres · Veterinaria</p></div>
+              <span class="badge badge--accepted"><svg class="ic" aria-hidden="true"><use href="#i-okc"/></svg>Aceptada</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>Mila</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Jue 29 oct · 4:00 p. m.</span></div>
+        </li>
+        <li class="card" data-status="rejected">
+            <div class="card__row card__row--top">
+              <div class="grow"><h2 class="t-h3">Paseo de 1 hora</h2><p class="t-caption">Paseos Andrés · Paseo</p></div>
+              <span class="badge badge--rejected"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>Rechazada</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>Toby</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Mar 20 oct · 7:00 a. m.</span></div>
+            <p class="t-caption">Andrés no tenía cupo en ese horario.</p>
+            <a class="link" href="buscar.html?tipo=paseo">Buscar otro paseador</a>
+        </li>
+        <li class="card" data-status="accepted">
+            <div class="card__row card__row--top">
+              <div class="grow"><h2 class="t-h3">Guardería por día</h2><p class="t-caption">Casa Peluda · Guardería</p></div>
+              <span class="badge badge--accepted"><svg class="ic" aria-hidden="true"><use href="#i-okc"/></svg>Aceptada</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>Toby</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Vie 2 oct · 8:00 a. m.</span></div>
+        </li>
+        <li class="empty-state" data-empty hidden><span class="empty-state__icon"><svg class="ic ic--40" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h2 class="t-h2" data-empty-title>No tienes solicitudes</h2><p>Cuando envíes una solicitud aparecerá aquí con su estado.</p><a class="btn btn--primary" href="buscar.html">Buscar servicios</a></li>
+    </ul>
+  </main>
+</body>
+</html>

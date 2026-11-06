@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis servicios · PetCare</title>
+  <meta name="description" content="Servicios publicados por el prestador con su estado activo o inactivo.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="prestador-servicios">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Mis servicios</h1><a class="icon-btn" href="servicio-form.html" aria-label="Publicar servicio"><svg class="ic ic--24" aria-hidden="true"><use href="#i-plus"/></svg></a>
+  </header>
+  <main id="main" class="page page--wide">
+    <ul class="list list--cards list--3" id="svc-list">
+      <li class="card" data-service>
+        <div class="price-row"><div class="stack" style="gap:6px"><h2 class="t-h3">Baño y corte</h2><span><span class="tag tag--service">Peluquería</span></span></div><p class="t-price">$45.000</p></div>
+        <hr class="divider">
+        <div class="card__row">
+          <input type="checkbox" class="switch" role="switch" id="sw-1" checked data-confirm-off="dlg-svc" data-name="Baño y corte" aria-describedby="sw-1-help">
+          <label class="grow" for="sw-1"><span class="t-label" data-switch-title style="display:block">Activo</span><span class="t-caption" id="sw-1-help" data-switch-help>Aparece en la búsqueda</span></label>
+          <a class="btn btn--ghost btn--sm" href="servicio-form.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-edit"/></svg>Editar</a>
+        </div>
+      </li>
+      <li class="card" data-service>
+        <div class="price-row"><div class="stack" style="gap:6px"><h2 class="t-h3">Baño medicado</h2><span><span class="tag tag--service">Peluquería</span></span></div><p class="t-price">$55.000</p></div>
+        <hr class="divider">
+        <div class="card__row">
+          <input type="checkbox" class="switch" role="switch" id="sw-2" checked data-confirm-off="dlg-svc" data-name="Baño medicado" aria-describedby="sw-2-help">
+          <label class="grow" for="sw-2"><span class="t-label" data-switch-title style="display:block">Activo</span><span class="t-caption" id="sw-2-help" data-switch-help>Aparece en la búsqueda</span></label>
+          <a class="btn btn--ghost btn--sm" href="servicio-form.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-edit"/></svg>Editar</a>
+        </div>
+      </li>
+      <li class="card" data-service>
+        <div class="price-row"><div class="stack" style="gap:6px"><h2 class="t-h3">Corte de uñas</h2><span><span class="tag tag--service">Peluquería</span></span></div><p class="t-price">$15.000</p></div>
+        <hr class="divider">
+        <div class="card__row">
+          <input type="checkbox" class="switch" role="switch" id="sw-3" data-confirm-off="dlg-svc" data-name="Corte de uñas" aria-describedby="sw-3-help">
+          <label class="grow" for="sw-3"><span class="t-label" data-switch-title style="display:block">Inactivo</span><span class="t-caption" id="sw-3-help" data-switch-help>No aparece en la búsqueda</span></label>
+          <a class="btn btn--ghost btn--sm" href="servicio-form.html"><svg class="ic ic--18" aria-hidden="true"><use href="#i-edit"/></svg>Editar</a>
+        </div>
+      </li>
+    </ul>
+    <a class="btn btn--secondary btn--block" href="servicio-form.html"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Publicar servicio</a>
+  </main>
+  <dialog class="dialog" id="dlg-svc" data-on-cancel="revert-switch" aria-labelledby="dlg-svc-t">
+    <div class="dialog__body">
+      <span class="dialog__grab" aria-hidden="true"></span>
+      <span class="dialog__icon"><svg class="ic ic--28" aria-hidden="true"><use href="#i-pause"/></svg></span>
+      <h2 class="t-h2" id="dlg-svc-t">¿Desactivar “<span data-dialog-name>servicio</span>”?</h2>
+      <p>Dejará de aparecer en la búsqueda. Las solicitudes ya aceptadas no cambian. Puedes activarlo de nuevo cuando quieras.</p>
+      <button class="btn btn--danger btn--block" type="button" data-confirm="switch-off">Sí, desactivar</button>
+      <button class="btn btn--secondary btn--block" type="button" data-dialog-close>Cancelar</button>
+    </div>
+  </dialog>
+</body>
+</html>

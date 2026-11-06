@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inicio · PetCare</title>
+  <meta name="description" content="Panel principal del prestador: solicitudes por responder y accesos rápidos.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="prestador-inicio">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <main id="main" class="page page--wide">
+    <div class="card__row">
+      <div class="grow"><h1 class="t-h1" data-bind="hello">Hola, Carlos</h1><p class="t-secondary" data-bind="provider-sub">Peluquería canina · Suba</p></div>
+      <a class="avatar" href="perfil.html" aria-label="Mi perfil" data-bind="initials">CR</a>
+    </div>
+    <div class="grid-2 grid-stats">
+      <a class="stat stat--attention" href="solicitudes.html"><span class="stat__value" id="st-pending">3</span><span class="stat__label">Por responder</span></a>
+      <div class="stat"><span class="stat__value" id="st-week">5</span><span class="stat__label">Aceptadas esta semana</span></div>
+      <div class="stat desk-only"><span class="stat__value" id="st-active">2</span><span class="stat__label">Servicios activos</span></div>
+      <div class="stat desk-only"><span class="stat__value stat__value--md" style="line-height:34px" id="st-next">Hoy 3:00 p. m.</span><span class="stat__label">Próximo turno</span></div>
+    </div>
+    <div class="dash">
+    <section class="stack" aria-labelledby="h-resp">
+      <div class="section-head"><h2 class="t-overline" id="h-resp">Por responder</h2><a class="link" href="solicitudes.html">Ver todas</a></div>
+      <ul class="list" id="pending-list">
+        <li data-status="pending" data-status-key="laura">
+          <a class="card card--link" href="solicitud-detalle.html">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Laura Gómez</h2><p class="t-caption">Toby · Perro mediano</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño y corte</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Sáb 7 nov · 9:00 a. m.</span></div>
+          </a>
+        </li>
+        <li data-status="pending">
+          <a class="card card--link" href="solicitudes.html">
+            <div class="card__row">
+              <span class="avatar avatar--sm avatar--pet" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg></span>
+              <div class="grow"><h2 class="t-h3">Juliana Pérez</h2><p class="t-caption">Rocky · Perro grande</p></div>
+              <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+            </div>
+            <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-groom"/></svg>Baño medicado</span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Lun 9 nov · 2:00 p. m.</span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="stack" aria-labelledby="h-acc">
+      <h2 class="t-overline" id="h-acc">Accesos rápidos</h2>
+      <nav class="card card--flush" aria-labelledby="h-acc">
+        <a class="menu-item" href="servicio-form.html"><span class="menu-item__icon"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="grow t-strong">Publicar un servicio</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+        <a class="menu-item" href="disponibilidad.html"><span class="menu-item__icon"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="grow t-strong">Editar disponibilidad</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+        <a class="menu-item" href="resumen.html"><span class="menu-item__icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="grow t-strong">Resumen del mes</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+      </nav>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

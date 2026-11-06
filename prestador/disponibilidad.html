@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Disponibilidad · PetCare</title>
+  <meta name="description" content="Días y horarios en los que el prestador atiende cada servicio.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav has-actionbar" data-page="prestador-disponibilidad">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <h1 class="topbar__title">Disponibilidad</h1>
+  </header>
+  <main id="main" class="page">
+    <form id="agenda-form" class="stack stack--lg form-card" data-validate="agenda" data-next="inicio.html" data-toast="Disponibilidad guardada" data-loading="Guardando…">
+    <div class="field">
+      <label class="field__label" for="servicio">Servicio</label>
+      <select class="input" id="servicio" name="servicio"><option value="bano-corte" selected>Baño y corte</option><option value="bano-medicado">Baño medicado</option></select>
+    </div>
+      <p class="field__help">Marca los horarios en los que puedes atender. Es lo que verán los tutores al solicitar.</p>
+      <div class="card" style="padding:4px 16px;gap:0" id="day-rows">
+        <div class="day-row" data-day role="group" aria-labelledby="d-lun">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-lun">Lunes</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el lunes" checked>
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="lun" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="lun" value="9:00 a. m.">9:00 a. m.</label><label class="slot"><input type="checkbox" name="lun" value="11:00 a. m.">11:00 a. m.</label><label class="slot"><input type="checkbox" name="lun" value="2:00 p. m." checked>2:00 p. m.</label><label class="slot"><input type="checkbox" name="lun" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="lun" value="4:00 p. m." checked>4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-mar">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-mar">Martes</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el martes">
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="mar" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="mar" value="9:00 a. m.">9:00 a. m.</label><label class="slot"><input type="checkbox" name="mar" value="11:00 a. m.">11:00 a. m.</label><label class="slot"><input type="checkbox" name="mar" value="2:00 p. m.">2:00 p. m.</label><label class="slot"><input type="checkbox" name="mar" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="mar" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-mie">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-mie">Miércoles</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el miércoles" checked>
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="mie" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="mie" value="9:00 a. m." checked>9:00 a. m.</label><label class="slot"><input type="checkbox" name="mie" value="11:00 a. m." checked>11:00 a. m.</label><label class="slot"><input type="checkbox" name="mie" value="2:00 p. m.">2:00 p. m.</label><label class="slot"><input type="checkbox" name="mie" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="mie" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-jue">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-jue">Jueves</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el jueves">
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="jue" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="jue" value="9:00 a. m.">9:00 a. m.</label><label class="slot"><input type="checkbox" name="jue" value="11:00 a. m.">11:00 a. m.</label><label class="slot"><input type="checkbox" name="jue" value="2:00 p. m.">2:00 p. m.</label><label class="slot"><input type="checkbox" name="jue" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="jue" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-vie">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-vie">Viernes</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el viernes" checked>
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="vie" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="vie" value="9:00 a. m.">9:00 a. m.</label><label class="slot"><input type="checkbox" name="vie" value="11:00 a. m.">11:00 a. m.</label><label class="slot"><input type="checkbox" name="vie" value="2:00 p. m.">2:00 p. m.</label><label class="slot"><input type="checkbox" name="vie" value="3:00 p. m." checked>3:00 p. m.</label><label class="slot"><input type="checkbox" name="vie" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-sab">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-sab">Sábado</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el sábado" checked>
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="sab" value="8:00 a. m." checked>8:00 a. m.</label><label class="slot"><input type="checkbox" name="sab" value="9:00 a. m." checked>9:00 a. m.</label><label class="slot"><input type="checkbox" name="sab" value="11:00 a. m." checked>11:00 a. m.</label><label class="slot"><input type="checkbox" name="sab" value="2:00 p. m." checked>2:00 p. m.</label><label class="slot"><input type="checkbox" name="sab" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="sab" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+        <div class="day-row" data-day role="group" aria-labelledby="d-dom">
+          <div class="card__row">
+            <span class="grow t-strong" id="d-dom">Domingo</span>
+            <span class="t-caption" data-day-info aria-live="polite"></span>
+            <input type="checkbox" class="switch" role="switch" aria-label="Atiendo el domingo">
+          </div>
+          <div class="slots"><label class="slot"><input type="checkbox" name="dom" value="8:00 a. m.">8:00 a. m.</label><label class="slot"><input type="checkbox" name="dom" value="9:00 a. m.">9:00 a. m.</label><label class="slot"><input type="checkbox" name="dom" value="11:00 a. m.">11:00 a. m.</label><label class="slot"><input type="checkbox" name="dom" value="2:00 p. m.">2:00 p. m.</label><label class="slot"><input type="checkbox" name="dom" value="3:00 p. m.">3:00 p. m.</label><label class="slot"><input type="checkbox" name="dom" value="4:00 p. m.">4:00 p. m.</label></div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn--primary" type="submit">Guardar disponibilidad</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

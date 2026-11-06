@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Resumen · PetCare</title>
+  <meta name="description" content="Resumen básico de solicitudes recibidas, aceptadas y rechazadas, e historial reciente.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="has-nav" data-page="prestador-resumen">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="servicios.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-brief"/></svg></span>Servicios</a></li>
+      <li><a class="nav-main__link" href="disponibilidad.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <header class="topbar">
+    <a class="icon-btn" href="inicio.html" aria-label="Volver"><svg class="ic ic--24" aria-hidden="true"><use href="#i-chev-l"/></svg></a><h1 class="topbar__title">Resumen</h1>
+  </header>
+  <main id="main" class="page page--wide">
+    <form id="report" class="stack stack--lg">
+      <fieldset><legend class="sr-only">Mes</legend><div class="chips" id="rep-months"><label class="chip"><input type="radio" name="mes" value="nov" data-label="noviembre">Noviembre</label><label class="chip"><input type="radio" name="mes" value="oct" data-label="octubre" checked>Octubre</label><label class="chip"><input type="radio" name="mes" value="sep" data-label="septiembre">Septiembre</label></div></fieldset>
+      <div class="grid-3" aria-live="polite">
+        <div class="stat"><span class="stat__value" id="rep-r">15</span><span class="stat__label">Recibidas</span></div>
+        <div class="stat stat--ok"><span class="stat__value" id="rep-a">12</span><span class="stat__label">Aceptadas</span></div>
+        <div class="stat stat--no"><span class="stat__value" id="rep-n">3</span><span class="stat__label">Rechazadas</span></div>
+      </div>
+      <div class="list list--cards">
+        <section class="card" aria-labelledby="h-mes">
+          <h2 class="t-h3" id="h-mes">Solicitudes por mes</h2>
+          <div class="bars" id="rep-bars" role="img" aria-label="Agosto 8, septiembre 12, octubre 15, noviembre 4 en curso"><div class="bars__col"><span class="bars__value">8</span><span class="bars__bar" style="height:64px"></span>Ago</div><div class="bars__col"><span class="bars__value">12</span><span class="bars__bar" style="height:96px"></span>Sep</div><div class="bars__col"><span class="bars__value">15</span><span class="bars__bar" style="height:120px"></span>Oct</div><div class="bars__col"><span class="bars__value">4</span><span class="bars__bar bars__bar--current" style="height:32px"></span>Nov</div></div>
+          <p class="t-caption" id="rep-current">Noviembre en curso</p>
+        </section>
+        <section class="card" aria-labelledby="h-svc">
+          <h2 class="t-h3" id="h-svc">Por servicio · <span id="rep-month">octubre</span></h2>
+          <div id="rep-services">
+            <div class="hbar"><span>Baño y corte</span><b>9</b><span class="hbar__track"><span class="hbar__fill" style="width:100%"></span></span></div>
+            <div class="hbar"><span>Baño medicado</span><b>4</b><span class="hbar__track"><span class="hbar__fill" style="width:44%"></span></span></div>
+            <div class="hbar"><span>Corte de uñas</span><b>2</b><span class="hbar__track"><span class="hbar__fill" style="width:22%"></span></span></div>
+          </div>
+        </section>
+      </div>
+      <section class="stack" aria-labelledby="h-hist">
+        <h2 class="t-overline" id="h-hist">Historial reciente</h2>
+        <ul class="list" id="rep-history">
+          <li class="card" style="flex-direction:row;align-items:center"><div class="grow"><p class="t-strong">Sofía Medina · Max</p><p class="t-caption">Corte de uñas · 30 oct</p></div><span class="badge badge--accepted"><svg class="ic" aria-hidden="true"><use href="#i-okc"/></svg>Aceptada</span></li>
+          <li class="card" style="flex-direction:row;align-items:center"><div class="grow"><p class="t-strong">Andrés Castro · Kira</p><p class="t-caption">Baño y corte · 28 oct</p></div><span class="badge badge--rejected"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>Rechazada</span></li>
+          <li class="card" style="flex-direction:row;align-items:center"><div class="grow"><p class="t-strong">Juliana Pérez · Rocky</p><p class="t-caption">Baño medicado · 21 oct</p></div><span class="badge badge--accepted"><svg class="ic" aria-hidden="true"><use href="#i-okc"/></svg>Aceptada</span></li>
+        </ul>
+      </section>
+      <p class="note note--info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Resumen básico del MVP (RQF-011). Los reportes avanzados quedan para una próxima versión.</span></p>
+    </form>
+  </main>
+</body>
+</html>

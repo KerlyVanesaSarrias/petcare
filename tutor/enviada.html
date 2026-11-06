@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitud enviada · PetCare</title>
+  <meta name="description" content="Confirmación de la solicitud enviada con su estado Pendiente.">
+  <meta name="theme-color" content="#0C6967">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body class="no-mobile-nav" data-page="tutor-enviada">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <nav class="nav-main" aria-label="Navegación principal">
+    <a class="brand nav-main__brand" href="inicio.html"><span class="brand__mark"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand__name">PetCare</span></a>
+    <ul class="nav-main__list">
+      <li><a class="nav-main__link" href="inicio.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a></li>
+      <li><a class="nav-main__link" href="buscar.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-search"/></svg></span>Buscar</a></li>
+      <li><a class="nav-main__link" href="solicitudes.html" aria-current="page"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Solicitudes</a></li>
+      <li><a class="nav-main__link" href="mascotas.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-paw"/></svg></span>Mascotas</a></li>
+      <li><a class="nav-main__link" href="perfil.html"><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-user"/></svg></span>Perfil</a></li>
+    </ul>
+    <a class="nav-main__footer nav-main__link" href="../index.html" data-logout><span class="nav-main__pill"><svg class="ic ic--24" aria-hidden="true"><use href="#i-logout"/></svg></span>Cerrar sesión</a>
+  </nav>
+  <main id="main" class="page">
+    <div class="empty-state">
+      <span class="empty-state__icon empty-state__icon--ok"><svg class="ic ic--40" aria-hidden="true"><use href="#i-okc"/></svg></span>
+      <h1 class="t-display">Solicitud enviada</h1>
+      <p id="sent-text">Carlos ya la recibió. Verás su respuesta en Mis solicitudes.</p>
+    </div>
+    <article class="card" id="sent-card">
+      <div class="card__row card__row--top">
+        <div class="grow"><h2 class="t-h3" data-sum="servicio">Baño y corte</h2><p class="t-caption"><span data-sum="prestador">Carlos Rojas</span> · <span data-sum="precio">$45.000</span></p></div>
+        <span class="badge badge--pending"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Pendiente</span>
+      </div>
+      <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg><span data-sum="mascota">Toby · perro mediano</span></span><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span data-sum="fecha">Sábado 7 de noviembre</span></span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-sum="hora">9:00 a. m.</span></span></div>
+    </article>
+    <div class="stack">
+      <a class="btn btn--primary btn--block" href="solicitudes.html">Ver mis solicitudes</a>
+      <a class="btn btn--ghost btn--block" href="inicio.html">Volver al inicio</a>
+    </div>
+  </main>
+</body>
+</html>
