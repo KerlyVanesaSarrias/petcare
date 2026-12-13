@@ -1,12 +1,13 @@
 (function () {
   'use strict';
 
-  var KEY = 'petcare-db-v1';
-  var SESSION = 'petcare-session';
+  // En el navegador solo se guarda el token de sesión; los datos viven en MongoDB.
   var mem = {};
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return k in mem ? mem[k] : null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
   function del(k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+  // Limpia lo que dejó la maquetación anterior, que guardaba todo en el navegador.
+  del('petcare-db-v1'); del('petcare-session');
 
   var TYPES = {
     veterinaria: { label: 'Veterinaria', long: 'Veterinaria', plural: 'veterinarias', icon: 'vet' },
@@ -54,102 +55,46 @@
     var h = +m[1] % 12 + (m[3] === 'p' ? 12 : 0); return h * 60 + +m[2];
   }
 
-  function seed() {
-    var users = [
-      { id: 'u-laura', role: 'tutor', name: 'Laura Gómez', email: 'laura.gomez@correo.com', phone: '310 555 0187', active: true, demo: 'tutor' },
-      { id: 'u-juliana', role: 'tutor', name: 'Juliana Pérez', email: 'juliana.perez@correo.com', phone: '311 555 0144', active: true },
-      { id: 'u-mateo', role: 'tutor', name: 'Mateo Ruiz', email: 'mateo.ruiz@correo.com', phone: '312 555 0190', active: true },
-      { id: 'u-sofia', role: 'tutor', name: 'Sofía Medina', email: 'sofia.medina@correo.com', phone: '313 555 0121', active: true },
-      { id: 'u-andres', role: 'tutor', name: 'Andrés Castro', email: 'andres.castro@correo.com', phone: '314 555 0133', active: true },
-      { id: 'u-carlos', role: 'prestador', name: 'Carlos Rojas', email: 'carlos.rojas@correo.com', phone: '300 555 0142', active: true, demo: 'prestador',
-        desc: 'Groomer con certificación. Trabajo con perros nerviosos y uso secador de bajo ruido.', exp: 6, location: 'suba', locLabel: 'Suba, Bogotá', color: '' },
-      { id: 'u-huellitas', role: 'prestador', name: 'Huellitas Spa Canino', initials: 'HS', email: 'hola@huellitas.co', phone: '301 555 0110', active: true,
-        desc: 'Spa canino con tres groomers y área de juegos.', exp: 4, location: 'suba', locLabel: 'Suba · Niza', color: 'avatar--plum' },
-      { id: 'u-lu', role: 'prestador', name: 'Estética Mascotas Lu', initials: 'EL', email: 'lu@esteticamascotas.co', phone: '302 555 0177', active: true,
-        desc: 'Baños medicados y tratamientos para piel sensible.', exp: 3, location: 'suba', locLabel: 'Suba · Lisboa', color: 'avatar--blue' },
-      { id: 'u-ana', role: 'prestador', name: 'Dra. Ana Torres', email: 'ana.torres@correo.com', phone: '304 555 0168', active: true,
-        desc: 'Médica veterinaria. Consulta general, vacunación y control de peso.', exp: 9, location: 'usaquen', locLabel: 'Usaquén, Bogotá', color: 'avatar--blue' },
-      { id: 'u-norte', role: 'prestador', name: 'Clínica Veterinaria Norte', initials: 'VN', email: 'citas@vetnorte.co', phone: '601 555 0100', active: true,
-        desc: 'Clínica con laboratorio propio y atención de urgencias.', exp: 12, location: 'suba', locLabel: 'Suba · Prado', color: '' },
-      { id: 'u-paseos', role: 'prestador', name: 'Paseos Andrés', initials: 'PA', email: 'paseos.andres@correo.com', phone: '305 555 0155', active: true,
-        desc: 'Paseos en grupos de máximo cuatro perros por el parque El Virrey.', exp: 3, location: 'chapinero', locLabel: 'Chapinero, Bogotá', color: 'avatar--plum' },
-      { id: 'u-casa', role: 'prestador', name: 'Casa Peluda', initials: 'CP', email: 'reservas@casapeluda.co', phone: '306 555 0199', active: true,
-        desc: 'Guardería con patio, cámaras y reporte diario por fotos.', exp: 5, location: 'usaquen', locLabel: 'Usaquén, Bogotá', color: '' }
-    ];
-    var pets = [
-      { id: 'p-toby', owner: 'u-laura', name: 'Toby', species: 'perro', breed: 'Criollo', age: 4, size: 'mediano', notes: 'Se pone nervioso con el secador. Alérgico al champú de avena.' },
-      { id: 'p-mila', owner: 'u-laura', name: 'Mila', species: 'gato', breed: 'Siamés', age: 2, size: 'pequeno', notes: '' },
-      { id: 'p-rocky', owner: 'u-juliana', name: 'Rocky', species: 'perro', breed: 'Labrador', age: 6, size: 'grande', notes: 'Tiene dermatitis; usar el champú que envío.' },
-      { id: 'p-luna', owner: 'u-mateo', name: 'Luna', species: 'perro', breed: 'Pinscher', age: 3, size: 'pequeno', notes: '' },
-      { id: 'p-max', owner: 'u-sofia', name: 'Max', species: 'perro', breed: 'Beagle', age: 5, size: 'mediano', notes: '' },
-      { id: 'p-kira', owner: 'u-andres', name: 'Kira', species: 'perro', breed: 'Pastor alemán', age: 7, size: 'grande', notes: 'No le gusta que le toquen las patas.' }
-    ];
-    var S = function (lun, mar, mie, jue, vie, sab, dom) { return { lun: lun || [], mar: mar || [], mie: mie || [], jue: jue || [], vie: vie || [], sab: sab || [], dom: dom || [] }; };
-    var services = [
-      { id: 's-banocorte', provider: 'u-carlos', type: 'peluqueria', name: 'Baño y corte', price: 45000, active: true, species: ['perro'],
-        desc: 'Baño con champú hipoalergénico, corte según raza, limpieza de oídos y corte de uñas. Duración aproximada: 2 horas.',
-        slots: S(['2:00 p. m.', '4:00 p. m.'], 0, ['9:00 a. m.', '11:00 a. m.'], 0, ['3:00 p. m.'], ['8:00 a. m.', '9:00 a. m.', '11:00 a. m.', '2:00 p. m.']) },
-      { id: 's-medicado', provider: 'u-carlos', type: 'peluqueria', name: 'Baño medicado', price: 55000, active: true, species: ['perro'],
-        desc: 'Baño con champú medicado según fórmula del veterinario. Incluye secado de bajo ruido.',
-        slots: S(['2:00 p. m.'], 0, ['9:00 a. m.'], 0, ['3:00 p. m.'], ['11:00 a. m.']) },
-      { id: 's-unas', provider: 'u-carlos', type: 'peluqueria', name: 'Corte de uñas', price: 15000, active: false, species: ['perro', 'gato'],
-        desc: 'Corte y limado de uñas. Toma unos 20 minutos.', slots: S(['4:00 p. m.'], 0, 0, 0, ['4:00 p. m.'], ['2:00 p. m.']) },
-      { id: 's-huellitas', provider: 'u-huellitas', type: 'peluqueria', name: 'Baño, corte y uñas', price: 55000, active: true, species: ['perro', 'gato'],
-        desc: 'Servicio completo de estética con perfume hipoalergénico y moño.', slots: S(['10:00 a. m.'], ['10:00 a. m.'], 0, ['10:00 a. m.'], 0, ['9:00 a. m.'], ['10:00 a. m.']) },
-      { id: 's-lu', provider: 'u-lu', type: 'peluqueria', name: 'Baño medicado', price: 60000, active: true, species: ['perro', 'gato'],
-        desc: 'Baño medicado para piel sensible, con hidratación.', slots: S(['2:00 p. m.'], 0, ['2:00 p. m.'], 0, 0, ['10:00 a. m.']) },
-      { id: 's-ana', provider: 'u-ana', type: 'veterinaria', name: 'Consulta general', price: 70000, active: true, species: ['perro', 'gato', 'otro'],
-        desc: 'Revisión completa, plan de vacunación y recomendaciones de alimentación. 40 minutos.', slots: S(['4:00 p. m.'], ['4:00 p. m.'], 0, ['4:00 p. m.'], ['3:00 p. m.'], ['9:00 a. m.']) },
-      { id: 's-norte', provider: 'u-norte', type: 'veterinaria', name: 'Vacunación', price: 50000, active: true, species: ['perro', 'gato'],
-        desc: 'Aplicación de vacunas con carné actualizado. Incluye revisión rápida.', slots: S(['8:00 a. m.'], ['8:00 a. m.'], ['8:00 a. m.'], ['8:00 a. m.'], ['8:00 a. m.'], ['9:00 a. m.']) },
-      { id: 's-paseo', provider: 'u-paseos', type: 'paseo', name: 'Paseo de 1 hora', price: 20000, active: true, species: ['perro'],
-        desc: 'Recogida en casa, paseo de una hora y reporte con fotos por la aplicación.', slots: S(['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.']) },
-      { id: 's-casa', provider: 'u-casa', type: 'guarderia', name: 'Guardería por día', price: 60000, active: true, species: ['perro'],
-        desc: 'Jornada de 7:00 a. m. a 6:00 p. m. con juegos, siesta y snack.', slots: S(['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.'], ['7:00 a. m.']) }
-    ];
-    var t = today();
-    var d = function (n) { return iso(addDays(t, n)); };
-    var nextWd = function (wd) { var x = t; for (var i = 1; i <= 7; i++) { x = addDays(t, i); if (WEEK[x.getDay()] === wd) return iso(x); } return iso(x); };
-    var ago = function (days, h, m) { var x = addDays(t, -days); x.setHours(h, m || 0); return x.toISOString(); };
-    var requests = [
-      { id: 'r-1', service: 's-banocorte', tutor: 'u-laura', pet: 'p-toby', date: nextWd('sab'), time: '9:00 a. m.', note: 'Lo recogen mis papás a las 11:00.', status: 'pending', created: ago(0, 10, 24) },
-      { id: 'r-2', service: 's-ana', tutor: 'u-laura', pet: 'p-mila', date: d(-8), time: '4:00 p. m.', note: '', status: 'accepted', created: ago(12, 18, 5) },
-      { id: 'r-3', service: 's-paseo', tutor: 'u-laura', pet: 'p-toby', date: d(-17), time: '7:00 a. m.', note: '', status: 'rejected', reason: 'No tengo cupo en ese horario', created: ago(19, 20, 40) },
-      { id: 'r-4', service: 's-casa', tutor: 'u-laura', pet: 'p-toby', date: d(-35), time: '7:00 a. m.', note: '', status: 'accepted', created: ago(38, 9, 12) },
-      { id: 'r-5', service: 's-medicado', tutor: 'u-juliana', pet: 'p-rocky', date: nextWd('lun'), time: '2:00 p. m.', note: '', status: 'pending', created: ago(0, 8, 50) },
-      { id: 'r-6', service: 's-banocorte', tutor: 'u-mateo', pet: 'p-luna', date: nextWd('mie'), time: '9:00 a. m.', note: '', status: 'pending', created: ago(1, 19, 15) },
-      { id: 'r-7', service: 's-banocorte', tutor: 'u-sofia', pet: 'p-max', date: d(1), time: '3:00 p. m.', note: '', status: 'accepted', created: ago(3, 11, 0) }
-    ];
+  // ---------- conexión con la API (Node.js + Express + MongoDB) ----------
+  // La sesión es un token JWT que entrega el servidor al iniciar sesión.
+  var API = window.PETCARE_API || (location.protocol === 'file:' ? 'http://localhost:3000/api' : '/api');
+  var TOKEN = 'petcare-token';
 
-    var hist = [[3, 8], [2, 12], [1, 15]];
-    var who = [['u-juliana', 'p-rocky'], ['u-mateo', 'p-luna'], ['u-sofia', 'p-max'], ['u-andres', 'p-kira']];
-    var svcCycle = ['s-banocorte', 's-banocorte', 's-medicado', 's-banocorte', 's-unas', 's-banocorte', 's-medicado'];
-    var n = 100;
-    hist.forEach(function (h) {
-      var base = new Date(t.getFullYear(), t.getMonth() - h[0], 1);
-      var days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
-      for (var i = 0; i < h[1]; i++) {
-        var day = 1 + Math.floor((i + 0.5) * days / h[1]);
-        var w = who[i % who.length];
-        var rejected = (i % 5 === 4);
-        requests.push({ id: 'r-' + (n++), service: svcCycle[i % svcCycle.length], tutor: w[0], pet: w[1],
-          date: iso(new Date(base.getFullYear(), base.getMonth(), day)), time: ['9:00 a. m.', '11:00 a. m.', '2:00 p. m.', '3:00 p. m.'][i % 4],
-          note: '', status: rejected ? 'rejected' : 'accepted', reason: rejected ? 'No tengo cupo en ese horario' : '',
-          created: new Date(base.getFullYear(), base.getMonth(), Math.max(1, day - 2), 9, 30).toISOString() });
-      }
-    });
-    return { version: 1, users: users, pets: pets, services: services, requests: requests };
+  function call(method, path, body) {
+    var headers = { 'Accept': 'application/json' };
+    var token = get(TOKEN);
+    if (token) headers.Authorization = 'Bearer ' + token;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, { method: method, headers: headers, body: body === undefined ? undefined : JSON.stringify(body) })
+      .catch(function () {
+        var e = new Error('No pudimos conectar con el servidor. Revisa tu conexión e intenta de nuevo.'); e.status = 0; throw e;
+      })
+      .then(function (res) {
+        if (res.status === 204) return null;
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (res.ok) return data;
+          if (res.status === 401 && token) del(TOKEN);
+          var e = new Error(data.error || 'Ocurrió un error. Intenta de nuevo.'); e.status = res.status; throw e;
+        });
+      });
   }
 
-  var db;
-  function load() {
-    var raw = get(KEY);
-    if (raw) { try { db = JSON.parse(raw); if (db && db.version === 1) return; } catch (e) {  } }
-    db = seed(); save();
+  var db = { users: [], pets: [], services: [], requests: [], busy: [] };
+  var me = null;
+  function fill(state) {
+    me = state.me;
+    db = { users: state.users.concat([me]), pets: state.pets, services: state.services, requests: state.requests, busy: state.busy || [] };
   }
-  function save() { set(KEY, JSON.stringify(db)); }
-  function reset() { db = seed(); save(); del(SESSION); }
-  load();
+  function upsert(list, obj) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === obj.id) { list[i] = obj; return obj; }
+    list.push(obj); return obj;
+  }
+  function startSession(res) { set(TOKEN, res.token); me = res.user; return res.user; }
+
+  // Las pantallas esperan a que lleguen los datos del usuario antes de pintarse.
+  var ready = get(TOKEN)
+    ? call('GET', '/state').then(fill).catch(function (e) { if (e.status !== 401) window.PC_LOAD_ERROR = e; })
+    : Promise.resolve();
 
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function uid(prefix) { return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -160,21 +105,57 @@
   }
 
   var api = {
+    ready: ready,
     db: function () { return db; },
-    save: save, reset: reset, uid: uid, initials: initials,
+    uid: uid, initials: initials,
     TYPES: TYPES, LOCATIONS: LOCATIONS, SPECIES: SPECIES, SIZES: SIZES, HOURS: HOURS, WEEK: WEEK, WEEK_NAMES: WEEK_NAMES,
     fmt: fmt, iso: iso, parse: parse, addDays: addDays, today: today, weekday: weekday, hourValue: hourValue,
     user: function (id) { return byId(db.users, id); },
     pet: function (id) { return byId(db.pets, id); },
     service: function (id) { return byId(db.services, id); },
     request: function (id) { return byId(db.requests, id); },
-    userByEmail: function (email) { email = (email || '').trim().toLowerCase(); return db.users.filter(function (u) { return u.email.toLowerCase() === email; })[0] || null; },
     session: {
-      get: function () { return get(SESSION); },
-      set: function (id) { set(SESSION, id); },
-      clear: function () { del(SESSION); }
+      get: function () { return get(TOKEN); },
+      clear: function () { del(TOKEN); me = null; }
     },
-    currentUser: function () { var id = get(SESSION); return id ? byId(db.users, id) : null; },
+    currentUser: function () { return me; },
+
+    // ----- acciones que se guardan en el servidor -----
+    login: function (email, password) { return call('POST', '/auth/login', { email: email, password: password }).then(startSession); },
+    register: function (fields) { return call('POST', '/auth/register', fields).then(startSession); },
+    reset: function () { return call('POST', '/dev/reset').then(function (r) { del(TOKEN); return r; }); },
+    savePet: function (id, fields) {
+      return call(id ? 'PUT' : 'POST', '/pets' + (id ? '/' + encodeURIComponent(id) : ''), fields).then(function (p) { return upsert(db.pets, p); });
+    },
+    deletePet: function (id) {
+      return call('DELETE', '/pets/' + encodeURIComponent(id)).then(function () { db.pets = db.pets.filter(function (p) { return p.id !== id; }); });
+    },
+    saveService: function (id, fields) {
+      return call(id ? 'PUT' : 'POST', '/services' + (id ? '/' + encodeURIComponent(id) : ''), fields).then(function (s) { return upsert(db.services, s); });
+    },
+    setServiceActive: function (id, active) {
+      return call('PATCH', '/services/' + encodeURIComponent(id) + '/active', { active: active }).then(function (s) { return upsert(db.services, s); });
+    },
+    saveSlots: function (id, slots) {
+      return call('PUT', '/services/' + encodeURIComponent(id) + '/slots', { slots: slots }).then(function (s) { return upsert(db.services, s); });
+    },
+    saveProfile: function (fields) {
+      return call('PUT', '/me', fields).then(function (u) { me = upsert(db.users, u); return me; });
+    },
+    deactivate: function () { return call('DELETE', '/me').then(function () { del(TOKEN); me = null; }); },
+    createRequest: function (fields) {
+      return call('POST', '/requests', fields).then(function (r) {
+        db.busy.push({ service: r.service, date: r.date, time: r.time });
+        return upsert(db.requests, r);
+      }, function (e) {
+        if (e.status === 409) db.busy.push({ service: fields.service, date: fields.date, time: fields.time });
+        throw e;
+      });
+    },
+    decide: function (id, status, reason) {
+      return call('PATCH', '/requests/' + encodeURIComponent(id), { status: status, reason: reason || '' }).then(function (r) { return upsert(db.requests, r); });
+    },
+
     petsOf: function (owner) { return db.pets.filter(function (p) { return p.owner === owner; }); },
     servicesOf: function (provider) { return db.services.filter(function (s) { return s.provider === provider; }); },
     requestsOfTutor: function (tutor) {
@@ -188,7 +169,8 @@
       return db.services.filter(function (s) { var p = byId(db.users, s.provider); return s.active && p && p.active; });
     },
     isBooked: function (serviceId, date, time) {
-      return db.requests.some(function (r) { return r.service === serviceId && r.date === date && r.time === time && r.status !== 'rejected'; });
+      var same = function (r) { return r.service === serviceId && r.date === date && r.time === time && r.status !== 'rejected'; };
+      return db.requests.some(same) || db.busy.some(same);
     },
 
     days: function (service, n) {
