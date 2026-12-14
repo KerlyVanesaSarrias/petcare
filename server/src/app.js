@@ -186,14 +186,22 @@ export function createApp() {
       price: number(body.precio, 0, 10000000, 'Escribe un precio válido en pesos.')
     };
   }
+  // Especies que atiende el servicio; si no se envían, se usan las habituales del tipo.
+  function speciesFrom(body) {
+    const list = Array.isArray(body.especies) ? body.especies : [];
+    return [...new Set(list.filter((x) => SPECIES.includes(x)))];
+  }
   api.post('/services', auth, only('prestador'), async (req, res) => {
     const f = serviceFields(req.body);
-    res.status(201).json(await Service.create({ _id: newId('s'), provider: req.user._id, ...f, species: SPECIES_BY_TYPE[f.type] }));
+    const sp = speciesFrom(req.body);
+    res.status(201).json(await Service.create({ _id: newId('s'), provider: req.user._id, ...f, species: sp.length ? sp : SPECIES_BY_TYPE[f.type] }));
   });
   api.put('/services/:id', auth, only('prestador'), async (req, res) => {
     const s = await ownService(req);
     const f = serviceFields(req.body);
-    if (f.type !== s.type) s.species = SPECIES_BY_TYPE[f.type];
+    const sp = speciesFrom(req.body);
+    if (sp.length) s.species = sp;
+    else if (f.type !== s.type) s.species = SPECIES_BY_TYPE[f.type];
     s.set(f);
     res.json(await s.save());
   });

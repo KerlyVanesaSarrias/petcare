@@ -101,6 +101,9 @@ test('el prestador publica un servicio y define su disponibilidad', async () => 
   const s = (await request(app).post('/api/services').set(as(prestador))
     .send({ tipo: 'peluqueria', nombre: 'Deslanado', descripcion: 'Quita el pelo muerto', precio: '40000' }).expect(201)).body;
   assert.deepEqual(s.species, ['perro', 'gato']);
+  const gatos = (await request(app).post('/api/services').set(as(prestador))
+    .send({ tipo: 'peluqueria', nombre: 'Baño para gatos', descripcion: 'Con secado suave', precio: '50000', especies: ['gato', 'loro'] }).expect(201)).body;
+  assert.deepEqual(gatos.species, ['gato']);
   const upd = (await request(app).put(`/api/services/${s.id}/slots`).set(as(prestador))
     .send({ slots: { lun: ['4:00 p. m.', '9:00 a. m.', 'xx'] } }).expect(200)).body;
   assert.deepEqual(upd.slots.lun, ['9:00 a. m.', '4:00 p. m.']);
