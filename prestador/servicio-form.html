@@ -37,6 +37,10 @@
       <select class="input" id="tipo" name="tipo" required data-error="Elige el tipo de servicio."><option value="" selected>Elige un tipo</option><option value="veterinaria">Veterinaria</option><option value="peluqueria">Peluquería</option><option value="paseo">Paseo</option><option value="guarderia">Guardería y hospedaje</option></select>
     </div>
     <div class="field">
+      <span class="field__label" id="especies-l">Mascotas que atiendes <span class="field__req" aria-hidden="true">*</span></span>
+      <div class="chips chips--wrap" role="group" aria-labelledby="especies-l" data-required-group data-error="Elige al menos un tipo de mascota."><label class="chip"><input type="checkbox" name="especies" value="perro">Perros</label><label class="chip"><input type="checkbox" name="especies" value="gato">Gatos</label><label class="chip"><input type="checkbox" name="especies" value="otro">Otras mascotas</label></div>
+    </div>
+    <div class="field">
       <label class="field__label" for="nombre">Nombre del servicio <span class="field__req" aria-hidden="true">*</span></label>
       <input class="input" id="nombre" name="nombre" type="text" placeholder="Ej.: Baño y corte" required data-error="Escribe cómo se llama el servicio.">
     </div>

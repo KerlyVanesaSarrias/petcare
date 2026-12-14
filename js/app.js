@@ -1,4 +1,4 @@
-(function () {
+window.PC.ready.then(function () {
   'use strict';
 
   var D = window.PC;
@@ -18,12 +18,11 @@
   var role = page.indexOf('tutor-') === 0 ? 'tutor' : page.indexOf('prestador-') === 0 ? 'prestador' : null;
   var me = null;
   if (role) {
+    // Sin sesión válida (o con la de otro rol) se vuelve al inicio de sesión.
     me = D.currentUser();
-    if (me && !me.active) { D.session.clear(); window.location.replace('../index.html'); return; }
     if (!me || me.role !== role) {
-      me = D.db().users.filter(function (u) { return u.demo === role && u.active; })[0];
-      if (!me) { window.location.replace('../index.html'); return; }
-      D.session.set(me.id);
+      if (window.PC_LOAD_ERROR) { document.body.innerHTML = '<main class="auth__main"><p class="note note--warn">' + esc(window.PC_LOAD_ERROR.message) + '</p><a class="btn btn--primary" href="">Reintentar</a></main>'; return; }
+      window.location.replace(me ? '../' + (me.role === 'prestador' ? 'prestador' : 'tutor') + '/inicio.html' : '../index.html'); return;
     }
   }
   var first = function (name) { return esc((name || '').split(/\s+/).filter(function (w) { return !/\.$/.test(w); })[0] || name); };
@@ -60,7 +59,8 @@
     btn.classList.remove('is-loading');
     btn.removeAttribute('aria-busy');
   }
-  function later(fn) { setTimeout(fn, 600); }
+  // Si el servidor rechaza una acción, se restaura el botón y se explica el motivo.
+  function failed(btn) { return function (err) { clearLoading(btn); toast(err.message, 'error'); }; }
 
   var BADGES = {
     pending: ['badge--pending', 'clock', 'Pendiente'],
@@ -74,6 +74,9 @@
   }
   function petShort(p) { return p ? esc(p.name) + ' · ' + esc((D.SPECIES[p.species] || '').toLowerCase()) + (p.size ? ' ' + esc(D.SIZES[p.size].toLowerCase()) : '') : 'Mascota eliminada'; }
   function initialsOf(u) { return esc(u.initials || D.initials(u.name)); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  var SPECIES_BY_TYPE = { veterinaria: ['perro', 'gato', 'otro'], peluqueria: ['perro', 'gato'], paseo: ['perro'], guarderia: ['perro'] };
+  function when(r) { return r.date + String(D.hourValue(r.time)).padStart(4, '0'); }
   function speciesText(list) {
     var names = { perro: 'perros', gato: 'gatos', otro: 'otras mascotas' };
     var l = (list || []).map(function (s) { return names[s]; });
@@ -131,7 +134,9 @@
 
   R['index'] = function () {
     var b = $('#reset-demo');
-    if (b) b.addEventListener('click', function () { D.reset(); toast('Datos de ejemplo restablecidos'); });
+    if (b) b.addEventListener('click', function () {
+      D.reset().then(function () { toast('Datos de ejemplo restablecidos'); }, function (err) { toast(err.message, 'error'); });
+    });
   };
 
   R['tutor-inicio'] = function () {
@@ -193,12 +198,12 @@
       '<div class="grow stack" style="gap:6px"><h2 class="t-h2">' + esc(pv.name) + '</h2><span><span class="tag tag--service">' + D.TYPES[s.type].long + '</span></span>' +
       '<div class="meta"><span>' + ic('pin') + esc(pv.locLabel || 'Bogotá') + '</span></div></div></div>' +
       '<div class="grid-2"><div class="stat"><span class="stat__value stat__value--md">' + (pv.exp ? esc(pv.exp) + ' años' : 'Nuevo') + '</span><span class="stat__label">de experiencia</span></div>' +
-      '<div class="stat"><span class="stat__value stat__value--md" style="text-transform:capitalize">' + speciesText(s.species) + '</span><span class="stat__label">mascotas que atiende</span></div></div>' +
+      '<div class="stat"><span class="stat__value stat__value--md">' + cap(speciesText(s.species)) + '</span><span class="stat__label">mascotas que atiende</span></div></div>' +
       '<section class="card" aria-labelledby="h-svc"><div class="price-row"><h2 class="t-h3" id="h-svc">' + esc(s.name) + '</h2><p class="t-price">' + fmt.money(s.price) + '</p></div>' +
       '<p>' + esc(s.desc) + '</p><p class="note note--info">' + ic('info') + '<span>El pago se acuerda directamente con ' + first(pv.name) + '. PetCare no cobra por este servicio.</span></p></section>' +
       (pv.desc ? '<section class="stack" aria-labelledby="h-sobre"><h2 class="t-overline" id="h-sobre">Sobre ' + first(pv.name) + '</h2><p>' + esc(pv.desc) + '</p></section>' : '') +
       '<section class="stack" aria-labelledby="h-horarios"><h2 class="t-overline" id="h-horarios">Próximos horarios disponibles</h2>' +
-      (next.length ? '<ul class="slots">' + next.map(function (x) { return '<li class="slot slot--static">' + fmt.dayShort(x.date) + ' ' + fmt.dayNum(x.date) + ' · ' + esc(x.time.replace(' a. m.', '').replace(' p. m.', '')) + '</li>'; }).join('') + '</ul>'
+      (next.length ? '<p class="t-caption">Toca un horario para solicitarlo.</p><ul class="slots">' + next.map(function (x) { return '<li><a class="slot" href="solicitar.html?id=' + s.id + '&amp;fecha=' + x.date + '&amp;hora=' + encodeURIComponent(x.time) + '" aria-label="Solicitar para el ' + fmt.long(x.date).toLowerCase() + ' a las ' + esc(x.time) + '">' + fmt.dayShort(x.date) + ' ' + fmt.dayNum(x.date) + ' · ' + esc(x.time) + '</a></li>'; }).join('') + '</ul>'
         : '<p class="t-secondary">Este prestador no tiene horarios libres en los próximos 14 días.</p>') + '</section>';
     $('#svc-price').textContent = fmt.money(s.price);
     $('#svc-name').textContent = s.name;
@@ -216,6 +221,7 @@
     $('#sol-name').textContent = s.name; $('#sol-provider').textContent = pv.name; $('#sol-price').textContent = fmt.money(s.price);
     $('#sol-pet-note').textContent = first(pv.name).replace(/&amp;/g, '&') + ' verá los datos y observaciones de tu mascota para preparar la atención.';
     $('#sol-slots-help').textContent = 'Solo ves los horarios que ' + (pv.name.split(/\s+/)[0]) + ' habilitó. Los tachados ya están reservados.';
+    $('#sol-pay-note').textContent = 'El pago se acuerda directamente con ' + first(pv.name).replace(/&amp;/g, '&') + '. Tu solicitud quedará Pendiente hasta que responda.';
     $('label[for="nota"]').textContent = 'Nota para ' + (pv.name.split(/\s+/)[0]) + ' (opcional)';
     $('#add-pet-link').href = 'mascota-form.html?volver=' + encodeURIComponent('solicitar.html?id=' + s.id);
 
@@ -227,11 +233,12 @@
         '<span class="avatar avatar--sm avatar--pet">' + ic('paw') + '</span></label>';
     }).join('') : '<p class="note note--warn">' + ic('alert') + '<span>Aún no tienes mascotas registradas. Registra una para continuar.</span></p>';
 
-    var firstDay = null;
+    var firstDay = null, wantDay = Q.get('fecha');
+    var pick = days.some(function (d) { return d.open && d.date === wantDay; }) ? wantDay : null;
     $('#days-month').textContent = fmt.month(0, D.parse(days[0].date).getMonth()) + ' ' + D.parse(days[0].date).getFullYear();
     $('#days').innerHTML = days.map(function (d) {
       if (d.open && !firstDay) firstDay = d.date;
-      return '<label class="day"><input type="radio" name="dia" value="' + d.date + '"' + (d.open ? '' : ' disabled') + (firstDay === d.date && d.open ? ' checked' : '') + '>' +
+      return '<label class="day"><input type="radio" name="dia" value="' + d.date + '"' + (d.open ? '' : ' disabled') + (d.open && (pick ? d.date === pick : firstDay === d.date) ? ' checked' : '') + '>' +
         fmt.dayShort(d.date) + '<b>' + fmt.dayNum(d.date) + '</b>' + (d.open ? '' : '<span class="sr-only"> (sin horarios)</span>') + '</label>';
     }).join('');
 
@@ -280,14 +287,17 @@
       if (first) { if (first.focus) first.focus(); return; }
       if (step < 2) { show(step + 1); return; }
       var d = rf.querySelector('input[name="dia"]:checked').value, h = rf.querySelector('input[name="hora"]:checked').value;
-      if (D.isBooked(s.id, d, h)) { toast('Ese horario se acaba de ocupar. Elige otro.', 'error'); renderSlots(); show(1); return; }
-      var req = { id: D.uid('r'), service: s.id, tutor: me.id, pet: rf.querySelector('input[name="mascota"]:checked').value, date: d, time: h,
-        note: rf.nota.value.trim(), status: 'pending', created: new Date().toISOString() };
-      D.db().requests.push(req); D.save();
+      if (D.isBooked(s.id, d, h)) { toast('Ese horario se acaba de ocupar. Elige otro.', 'error'); days = D.days(s, 7); renderSlots(); show(1); return; }
       setLoading(next, 'Enviando solicitud…');
-      later(function () { go('enviada.html?id=' + req.id); });
+      D.createRequest({ service: s.id, pet: rf.querySelector('input[name="mascota"]:checked').value, date: d, time: h, note: rf.nota.value.trim() })
+        .then(function (req) { go('enviada.html?id=' + req.id); }, function (err) {
+          clearLoading(next); toast(err.message, 'error');
+          if (err.status === 409) { days = D.days(s, 7); renderSlots(); show(1); }
+        });
     });
-    renderSlots(); show(0);
+    renderSlots();
+    if (pick && Q.get('hora')) { var hi = $$('input[name="hora"]', rf).filter(function (i) { return i.value === Q.get('hora') && !i.disabled; })[0]; if (hi) hi.checked = true; }
+    show(0);
   };
 
   R['tutor-enviada'] = function () {
@@ -339,7 +349,7 @@
     var svcs = D.servicesOf(me.id), reqs = D.requestsOfProvider(me.id);
     var types = svcs.length ? D.TYPES[svcs[0].type].long : 'Sin servicios publicados';
     $('[data-bind="provider-sub"]').textContent = types + (me.locLabel ? ' · ' + me.locLabel.split(',')[0] : '');
-    var pend = reqs.filter(function (r) { return r.status === 'pending'; }).sort(function (a, b) { return (a.date + D.hourValue(a.time)).localeCompare(b.date + D.hourValue(b.time)); });
+    var pend = reqs.filter(function (r) { return r.status === 'pending'; }).sort(function (a, b) { return when(a).localeCompare(when(b)); });
     var t = D.today(), mon = D.addDays(t, -((t.getDay() + 6) % 7)), sun = D.addDays(mon, 6), now = new Date();
     var week = reqs.filter(function (r) { return r.status === 'accepted' && r.date >= D.iso(mon) && r.date <= D.iso(sun); }).length;
     var upcoming = reqs.filter(function (r) {
@@ -354,7 +364,11 @@
   };
 
   R['prestador-solicitudes'] = function () {
-    var reqs = D.requestsOfProvider(me.id).sort(function (a, b) { return b.created.localeCompare(a.created); });
+    var reqs = D.requestsOfProvider(me.id).sort(function (a, b) {
+      var pa = a.status === 'pending', pb = b.status === 'pending';
+      if (pa !== pb) return pa ? -1 : 1;
+      return pa ? when(a).localeCompare(when(b)) : b.created.localeCompare(a.created);
+    });
     $('#p-list').innerHTML = reqs.map(providerRequestCard).join('') + emptyLi('clipboard', 'No tienes solicitudes', 'Cuando un tutor te envíe una solicitud aparecerá aquí.');
   };
 
@@ -384,11 +398,22 @@
       '<section class="card" style="flex-direction:row;align-items:center" aria-label="Tutor"><span class="avatar avatar--sm" aria-hidden="true">' + initialsOf(t) + '</span>' +
       '<div class="grow"><p class="t-strong">' + esc(t.name) + '</p><p class="t-caption">' + (r.status === 'accepted' ? 'Teléfono: ' + esc(t.phone) : 'Verás su teléfono cuando aceptes.') + '</p></div></section>';
     $$('[data-bind="tutor-first"]').forEach(function (e) { e.textContent = (t.name || '').split(/\s+/)[0]; });
+    var dr = $('#dlg-reject');
+    dr.addEventListener('change', function (e) {
+      if (e.target.name !== 'motivo') return;
+      var box = $('[data-motivo-otro]', dr); box.hidden = e.target.value !== 'otro';
+      if (!box.hidden) $('#motivo-otro').focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-confirm="reject"]')) return;
+      var m = $('input[name="motivo"]:checked', dr), ta = $('#motivo-otro');
+      if (m && m.value === 'otro' && !ta.value.trim()) { e.stopImmediatePropagation(); showError(ta, 'Escribe el motivo o elige otra opción.'); ta.focus(); }
+    }, true);
     $('#ask-pet').textContent = '¿Puedes atender a ' + (pet ? pet.name : 'esta mascota') + '?';
     if (decided) { $('.layout-2__aside').hidden = true; document.body.classList.remove('has-actionbar'); }
     $('#btn-accept').addEventListener('click', function () {
-      var b = this; r.status = 'accepted'; D.save(); setLoading(b, 'Aceptando…');
-      later(function () { go('solicitudes.html', 'Solicitud aceptada. ' + t.name.split(/\s+/)[0] + ' ya puede verla'); });
+      var b = this; setLoading(b, 'Aceptando…');
+      D.decide(r.id, 'accepted').then(function () { go('solicitud-detalle.html?id=' + encodeURIComponent(r.id), 'Solicitud aceptada. Ya puedes ver el teléfono de ' + t.name.split(/\s+/)[0]); }, failed(b));
     });
   };
 
@@ -411,7 +436,14 @@
       $('.topbar__title').textContent = 'Editar servicio'; document.title = 'Editar ' + s.name + ' · PetCare';
       f.tipo.value = s.type; f.nombre.value = s.name; f.descripcion.value = s.desc; f.precio.value = s.price;
       f.querySelector('[type="submit"]').textContent = 'Guardar cambios';
+      $$('input[name="especies"]', f).forEach(function (i) { i.checked = (s.species || []).indexOf(i.value) >= 0; });
     }
+    var sf2 = $('#service-form');
+    sf2.tipo.addEventListener('change', function () {
+      var boxes = $$('input[name="especies"]', sf2);
+      if (boxes.some(function (i) { return i.checked; })) return;
+      boxes.forEach(function (i) { i.checked = (SPECIES_BY_TYPE[sf2.tipo.value] || []).indexOf(i.value) >= 0; });
+    });
   };
 
   function renderDays(s) {
@@ -552,62 +584,59 @@
 
   var handlers = {
     login: function (form, btn) {
-      var u = D.userByEmail(form.email.value);
       setLoading(btn, 'Ingresando…');
-      later(function () {
-        clearLoading(btn);
-        if (!u) { showError(form.password, 'El correo o la contraseña no coinciden. Revísalos e intenta de nuevo.'); form.password.focus(); return; }
-        if (!u.active) { showError(form.email, 'Esta cuenta está desactivada. Crea una cuenta nueva o restablece los datos de ejemplo.'); form.email.focus(); return; }
-        D.session.set(u.id);
+      D.login(form.email.value.trim(), form.password.value).then(function (u) {
         go(u.role === 'prestador' ? 'prestador/inicio.html' : 'tutor/inicio.html');
+      }, function (err) {
+        clearLoading(btn);
+        if (err.status === 401) { showError(form.password, err.message); form.password.focus(); }
+        else if (err.status === 403) { showError(form.email, err.message); form.email.focus(); }
+        else toast(err.message, 'error');
       });
     },
     registro: function (form, btn) {
-      var email = val(form, 'email').toLowerCase();
-      if (D.userByEmail(email)) { showError(form.email, 'Ya existe una cuenta con este correo. Inicia sesión o usa otro correo.'); form.email.focus(); return; }
-      var rol = val(form, 'rol'), name = val(form, 'nombre');
-      var u = { id: D.uid('u'), role: rol, name: name, email: email, phone: '', active: true };
-      if (rol === 'prestador') { u.desc = ''; u.exp = 0; u.location = 'otra'; u.locLabel = ''; u.color = ''; }
-      D.db().users.push(u); D.save(); D.session.set(u.id);
+      var rol = val(form, 'rol');
       setLoading(btn, 'Creando cuenta…');
-      later(function () {
+      D.register({ rol: rol, nombre: val(form, 'nombre'), email: val(form, 'email').toLowerCase(), password: form.password.value, consent: form.consent.checked }).then(function () {
         if (rol === 'prestador') go('prestador/perfil.html', 'Cuenta creada. Completa tu perfil para que los tutores te conozcan');
         else go('tutor/mascota-form.html', 'Cuenta creada. Ahora registra a tu mascota');
+      }, function (err) {
+        clearLoading(btn);
+        if (err.status === 409) { showError(form.email, err.message); form.email.focus(); } else toast(err.message, 'error');
       });
     },
     pet: function (form, btn) {
       var p = D.pet(Q.get('id')), isNew = !p || p.owner !== me.id;
-      if (isNew) { p = { id: D.uid('p'), owner: me.id }; D.db().pets.push(p); }
-      p.name = val(form, 'nombre'); p.species = val(form, 'especie'); p.breed = val(form, 'raza');
-      p.age = +val(form, 'edad'); p.size = val(form, 'tamano'); p.notes = val(form, 'observaciones');
-      D.save(); setLoading(btn, 'Guardando…');
-      later(function () { go(safeBack() || 'mascotas.html', isNew ? p.name + ' quedó registrado en tus mascotas' : 'Cambios guardados'); });
+      setLoading(btn, 'Guardando…');
+      D.savePet(isNew ? null : p.id, {
+        nombre: val(form, 'nombre'), especie: val(form, 'especie'), raza: val(form, 'raza'),
+        edad: val(form, 'edad'), tamano: val(form, 'tamano'), observaciones: val(form, 'observaciones')
+      }).then(function (saved) {
+        go(safeBack() || 'mascotas.html', isNew ? saved.name + ' ya está en tus mascotas' : 'Cambios guardados');
+      }, failed(btn));
     },
     service: function (form, btn) {
       var s = D.service(Q.get('id')), isNew = !s || s.provider !== me.id;
-      var SP = { veterinaria: ['perro', 'gato', 'otro'], peluqueria: ['perro', 'gato'], paseo: ['perro'], guarderia: ['perro'] };
-      if (isNew) { s = { id: D.uid('s'), provider: me.id, active: true, slots: { lun: [], mar: [], mie: [], jue: [], vie: [], sab: [], dom: [] } }; D.db().services.push(s); }
-      if (isNew || s.type !== val(form, 'tipo')) s.species = SP[val(form, 'tipo')];
-      s.type = val(form, 'tipo'); s.name = val(form, 'nombre'); s.desc = val(form, 'descripcion'); s.price = +val(form, 'precio');
-      D.save(); setLoading(btn, isNew ? 'Publicando…' : 'Guardando…');
-      later(function () { go(isNew ? 'disponibilidad.html?id=' + s.id : 'servicios.html', isNew ? 'Servicio publicado. Ahora define sus horarios' : 'Cambios guardados'); });
+      setLoading(btn, isNew ? 'Publicando…' : 'Guardando…');
+      D.saveService(isNew ? null : s.id, { tipo: val(form, 'tipo'), nombre: val(form, 'nombre'), descripcion: val(form, 'descripcion'), precio: val(form, 'precio'),
+        especies: $$('input[name="especies"]:checked', form).map(function (i) { return i.value; }) })
+        .then(function (saved) {
+          go(isNew ? 'disponibilidad.html?id=' + saved.id : 'servicios.html', isNew ? 'Servicio publicado. Ahora define sus horarios' : 'Cambios guardados');
+        }, failed(btn));
     },
     agenda: function (form, btn) {
-      var s = D.service($('#servicio').value);
+      var s = D.service($('#servicio').value), slots = {};
       $$('[data-day]').forEach(function (row) {
         var on = row.querySelector('.switch').checked;
-        s.slots[row.dataset.day] = on ? $$('.slots input:checked', row).map(function (i) { return i.value; }) : [];
+        slots[row.dataset.day] = on ? $$('.slots input:checked', row).map(function (i) { return i.value; }) : [];
       });
-      D.save(); setLoading(btn, 'Guardando…');
-      later(function () { go('inicio.html', 'Disponibilidad de “' + s.name + '” guardada'); });
+      setLoading(btn, 'Guardando…');
+      D.saveSlots(s.id, slots).then(function () { go('disponibilidad.html?id=' + encodeURIComponent(s.id), 'Disponibilidad de “' + s.name + '” guardada'); }, failed(btn));
     },
     provider: function (form, btn) {
-      me.name = val(form, 'nombre'); me.desc = val(form, 'descripcion'); me.exp = +val(form, 'experiencia');
-      me.phone = val(form, 'telefono'); me.locLabel = val(form, 'ubicacion'); me.initials = D.initials(me.name);
-      var low = me.locLabel.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-      me.location = Object.keys(D.LOCATIONS).filter(function (k) { return low.indexOf(k) >= 0; })[0] || 'otra';
-      D.save(); setLoading(btn, 'Guardando…');
-      later(function () { go('inicio.html', 'Perfil actualizado'); });
+      setLoading(btn, 'Guardando…');
+      D.saveProfile({ nombre: val(form, 'nombre'), descripcion: val(form, 'descripcion'), experiencia: val(form, 'experiencia'), telefono: val(form, 'telefono'), ubicacion: val(form, 'ubicacion') })
+        .then(function () { go('inicio.html', 'Perfil actualizado'); }, failed(btn));
     }
   };
   $$('form[data-validate]').forEach(function (form) {
@@ -624,7 +653,7 @@
       var h = handlers[form.dataset.validate];
       if (h) return h(form, btn);
       setLoading(btn, form.dataset.loading);
-      later(function () { go(form.dataset.next, form.dataset.toast); });
+      go(form.dataset.next, form.dataset.toast);
     });
   });
 
@@ -652,27 +681,28 @@
       var d = b.closest('dialog'), action = b.dataset.confirm;
       d.returnValue = 'ok'; d.close();
       if (action === 'remove-pet' && opener) {
-        var db = D.db(), id = opener.dataset.id, name = opener.dataset.name;
-        db.pets = db.pets.filter(function (p) { return p.id !== id; }); D.save();
-        renderPets(); toast(name + ' se eliminó de tus mascotas');
+        var id = opener.dataset.id, name = opener.dataset.name;
+        D.deletePet(id).then(function () { renderPets(); toast(name + ' se eliminó de tus mascotas'); }, function (err) { toast(err.message, 'error'); });
         return;
       }
       if (action === 'switch-off' && opener) {
-        var s = D.service(opener.dataset.id); s.active = false; D.save();
-        opener.checked = false; updateSwitchLabel(opener);
-        toast('“' + s.name + '” ya no aparece en la búsqueda');
+        var sw = opener;
+        D.setServiceActive(sw.dataset.id, false).then(function (s) {
+          sw.checked = false; updateSwitchLabel(sw);
+          toast('“' + s.name + '” ya no aparece en la búsqueda');
+        }, function (err) { toast(err.message, 'error'); });
         return;
       }
       if (action === 'reject' && currentReq) {
         var m = $('input[name="motivo"]:checked', d);
-        currentReq.status = 'rejected'; currentReq.reason = m ? m.parentElement.textContent.trim() : ''; D.save();
         var tu = D.user(currentReq.tutor);
-        go('solicitudes.html', 'Solicitud rechazada. ' + tu.name.split(/\s+/)[0] + ' ya puede verla');
+        D.decide(currentReq.id, 'rejected', m ? (m.value === 'otro' ? $('#motivo-otro').value.trim() : m.parentElement.textContent.trim()) : '').then(function () {
+          go('solicitudes.html', 'Solicitud rechazada. ' + tu.name.split(/\s+/)[0] + ' ya puede verla');
+        }, function (err) { toast(err.message, 'error'); });
         return;
       }
       if (action === 'deactivate' && me) {
-        me.active = false; D.save(); D.session.clear();
-        go('../index.html', 'Tu cuenta fue desactivada');
+        D.deactivate().then(function () { go('../index.html', 'Tu cuenta fue desactivada'); }, function (err) { toast(err.message, 'error'); });
       }
     });
   });
@@ -721,9 +751,10 @@
       $$('[data-dialog-name]', d).forEach(function (n) { n.textContent = sw.dataset.name; });
       openDialog(d);
     } else {
-      s.active = true; D.save(); updateSwitchLabel(sw);
-      toast('“' + s.name + '” ya aparece en la búsqueda');
+      D.setServiceActive(s.id, true).then(function () {
+        updateSwitchLabel(sw); toast('“' + s.name + '” ya aparece en la búsqueda');
+      }, function (err) { sw.checked = false; toast(err.message, 'error'); });
     }
   });
 
-})();
+});

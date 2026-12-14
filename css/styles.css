@@ -185,7 +185,7 @@ select.input{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg 
 .switch:checked::after{left:24px}
 
 .segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--color-neutral-100);border-radius:var(--radius-md);padding:4px;gap:4px}
-.segmented label{position:relative;min-height:40px;display:grid;place-items:center;font:600 15px/20px var(--font-body);color:var(--color-neutral-700);border-radius:9px;cursor:pointer;text-align:center;padding:0 6px}
+.segmented label{position:relative;min-height:var(--touch-min);display:grid;place-items:center;font:600 15px/20px var(--font-body);color:var(--color-neutral-700);border-radius:9px;cursor:pointer;text-align:center;padding:0 6px}
 .segmented input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .segmented label:has(input:checked){background:var(--bg-surface);color:var(--color-primary-700);box-shadow:0 1px 3px rgba(20,28,28,.15)}
 .segmented label:has(input:focus-visible){outline:3px solid var(--focus-ring);outline-offset:1px}
@@ -219,6 +219,8 @@ select.input{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg 
 .slot:has(input:focus-visible){outline:3px solid var(--focus-ring);outline-offset:2px}
 .slot:has(input:disabled){background:var(--color-neutral-100);border-color:var(--color-neutral-100);color:var(--color-neutral-500);text-decoration:line-through;cursor:not-allowed}
 .slot--static{cursor:default}
+a.slot{text-decoration:none;padding:6px 4px}
+a.slot:hover{border-color:var(--action-primary)}
 .slots.is-off{opacity:.45;pointer-events:none}
 
 .radio-card{position:relative;display:flex;gap:var(--space-3);align-items:center;padding:14px;border:1.5px solid var(--border-default);border-radius:14px;background:var(--bg-surface);cursor:pointer}
